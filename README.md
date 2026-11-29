@@ -1,7 +1,5 @@
 # MyDjangoCS-Infrastructure
 
-> We crash workers on purpose.
-
 What happens if a worker dies halfway through a calculation? What made it to
 disk? Can the same job run again without creating a second authoritative
 result?
@@ -72,7 +70,7 @@ domain and schema version:
 
 An admitted command is a closed declaration: evidence identity, method,
 numeric policy, and ordered operations are fixed before a worker can claim it.
-The idempotency scope and key identify the request; the command digest proves
+The idempotency scope and key identify the request; the command digest checks
 whether a repeated key carries the same content. Reusing a key with different
 content fails instead of silently changing the job.
 
